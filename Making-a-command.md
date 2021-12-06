@@ -35,3 +35,15 @@ Then we can use the `caller.send();` method to send them a nice message
             caller.send("You look very pretty today");
         }
 ```
+# Step 3: Register the command
+In your `serverStartEvent()`, add something that looks a bit like this
+```java
+    public void serverStartEvent() {
+        CommandManager.registerCommand(new TestCommand(), "test");
+    }
+```
+
+The first argument is the CommandExecutor, the second argument is the alias for the command.
+
+# Step 4: Build and test
+Build your plugin, put it in your `plugins` directory, type `/test` ingame and it should say `You look very pretty today` in chat.
